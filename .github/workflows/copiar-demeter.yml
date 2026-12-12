@@ -34,9 +34,10 @@ jobs:
             mkdir -p "$(dirname "$fichero")"
             sleep 0.4
             for intento in 1 2 3 4; do
-              codigo=$(curl -sS --retry 3 -A "$UA" -o "$fichero.tmp" -w '%{http_code}' "$BASE$url")
+              codigo=$(curl -sS --connect-timeout 15 --max-time 60 -A "$UA" -H "Accept-Language: es" -o "$fichero.tmp" -w '%{http_code}' "$BASE$url" || echo "000")
+              echo "$codigo $url (intento $intento)"
               [ "$codigo" = "429" ] || break
-              sleep $((intento * 15))
+              sleep $((intento * 10))
             done
             if [ "$codigo" != "200" ]; then
               rm -f "$fichero.tmp"
