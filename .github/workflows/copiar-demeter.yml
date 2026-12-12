@@ -4,6 +4,8 @@ name: Copiar DEMÉTER desde demeterproject.org
 # los sirve hoy la web y los guarda en este repositorio. Comprueba que cada
 # archivo pesa exactamente lo mismo que el publicado. No toca la web de Wix.
 # Inventario: .copia/archivos.tsv  (dirección publicada · archivo local · bytes)
+# La web limita las descargas seguidas (error 429): se espera 4 s entre archivos
+# y hasta varios minutos si llega el aviso. Los archivos ya copiados no se repiten.
 # Se lanza a mano desde la pestaña Actions o cuando cambia el inventario.
 
 on:
@@ -32,12 +34,15 @@ jobs:
           while IFS=$'\t' read -r url fichero bytes; do
             [ -z "$url" ] && continue
             mkdir -p "$(dirname "$fichero")"
-            sleep 0.4
+            if [ -f "$fichero" ] && [ "$(stat -c %s "$fichero")" = "$bytes" ]; then
+              ok=$((ok+1)); echo "OK	$url	$bytes	(ya copiado)" >> .copia/informe.txt; continue
+            fi
+            sleep 4
             for intento in 1 2 3 4; do
               codigo=$(curl -sS --connect-timeout 15 --max-time 60 -A "$UA" -H "Accept-Language: es" -o "$fichero.tmp" -w '%{http_code}' "$BASE$url" || echo "000")
               echo "$codigo $url (intento $intento)"
               [ "$codigo" = "429" ] || break
-              sleep $((intento * 10))
+              sleep $((intento * 60))
             done
             if [ "$codigo" != "200" ]; then
               rm -f "$fichero.tmp"
