@@ -1,0 +1,65 @@
+name: Copiar DEMÉTER desde demeterproject.org
+
+# Descarga los archivos publicados de DEMÉTER (www.demeterproject.org) tal como
+# los sirve hoy la web y los guarda en este repositorio. Comprueba que cada
+# archivo pesa exactamente lo mismo que el publicado. No toca la web de Wix.
+# Inventario: .copia/archivos.tsv  (dirección publicada · archivo local · bytes)
+# Se lanza a mano desde la pestaña Actions o cuando cambia el inventario.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".copia/archivos.tsv", ".github/workflows/copiar-demeter.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar y comprobar
+        run: |
+          set -u
+          BASE="https://www.demeterproject.org"
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
+          ok=0
+          fallos=0
+          : > .copia/informe.txt
+          while IFS=$'\t' read -r url fichero bytes; do
+            [ -z "$url" ] && continue
+            mkdir -p "$(dirname "$fichero")"
+            sleep 0.4
+            for intento in 1 2 3 4; do
+              codigo=$(curl -sS --retry 3 -A "$UA" -o "$fichero.tmp" -w '%{http_code}' "$BASE$url")
+              [ "$codigo" = "429" ] || break
+              sleep $((intento * 15))
+            done
+            if [ "$codigo" != "200" ]; then
+              rm -f "$fichero.tmp"
+              fallos=$((fallos+1))
+              echo "ERROR	$url	HTTP $codigo" >> .copia/informe.txt
+              continue
+            fi
+            real=$(stat -c %s "$fichero.tmp")
+            mv "$fichero.tmp" "$fichero"
+            if [ "$real" = "$bytes" ]; then
+              ok=$((ok+1))
+              echo "OK	$url	$real" >> .copia/informe.txt
+            else
+              fallos=$((fallos+1))
+              echo "TAMAÑO	$url	esperado $bytes, recibido $real" >> .copia/informe.txt
+            fi
+          done < .copia/archivos.tsv
+          echo "Correctos: $ok · Diferencias o errores: $fallos" | tee -a .copia/informe.txt
+
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Copia de DEMÉTER tal como se publica hoy en demeterproject.org" || echo "Sin cambios"
+          git push
