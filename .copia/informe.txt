@@ -1,62 +1,62 @@
-OK	/	1370
-OK	/site.css	36778
-OK	/dictionary-data.js	227451
-OK	/posts.js	179288
-OK	/questions.js	13614
-OK	/site.js	132267
-OK	/aviso-legal	3019
-OK	/cookies	2377
-OK	/accesibilidad	2251
-OK	/privacidad	3720
-OK	/diccionario.html	18827
-OK	/sopa.html	7411
-OK	/mesas	8018
-OK	/_astro/page.BorpZeAn.js	58
-OK	/en/aviso-legal	2909
-OK	/it/aviso-legal	3019
-OK	/en/cookies	2255
-OK	/it/cookies	2339
-OK	/en/accesibilidad	2140
-OK	/it/accesibilidad	2258
-OK	/en/privacidad	3568
-OK	/it/privacidad	3687
-OK	/lectura.html	873
-OK	/assets/demeter-diosa-luminosidad-es.png	386607
-OK	/assets/demeter-diosa-luminosidad-en.png	404997
-OK	/assets/demeter-diosa-luminosidad-it.png	397724
-OK	/metodologia.html	55532
-OK	/rueda.html	58210
-OK	/cartografia.html	65691
-OK	/mediateca.html	17192
-OK	/blog	4041
-OK	/en/blog	3476
-OK	/it/blog	3538
-OK	/blog/categories/noticias	2613
-OK	/blog/categories/recursos	2033
-OK	/blog/categories/metodologia	2691
-OK	/blog/categories/investigacion	2054
-ERROR	/entrada/cartograf%C3%ADa-del-viraje-biogr%C3%A1fico	HTTP 301
-ERROR	/entrada/dramaterapia-y-autoficci%C3%B3n	HTTP 301
-ERROR	/entrada/la-vida-que-no-elegimos	HTTP 301
-ERROR	/entrada/dem%C3%A9ter-y-pers%C3%A9fone-el-mito	HTTP 301
-ERROR	/entrada/lo-que-se-va-y-lo-que-llega	HTTP 301
-ERROR	/entrada/la-p%C3%A9rdida-sedimentaria	HTTP 301
-OK	/en/blog/categories/news	2014
-OK	/en/blog/categories/methodology	2049
-OK	/en/blog/categories/research	2035
-OK	/en/blog/categories/resources	2034
-ERROR	/en/entrada/mapping-biographical-change	HTTP 301
-ERROR	/en/entrada/drama-therapy-and-autofiction	HTTP 301
-ERROR	/en/entrada/the-life-we-did-not-choose	HTTP 301
-ERROR	/en/entrada/what-leaves-what-it-leaves-behind-what-arrives	HTTP 301
-ERROR	/en/entrada/sedimentary-loss	HTTP 301
-OK	/it/blog/categories/ricerca	2032
-OK	/it/blog/categories/metodologia	2049
-OK	/it/blog/categories/notizie	2023
-OK	/it/blog/categories/risorse	2028
-ERROR	/it/entrada/cartografia-delle-svolte-biografiche	HTTP 301
-ERROR	/it/entrada/drammaterapia-e-autofiction	HTTP 301
-ERROR	/it/entrada/la-vita-che-non-abbiamo-scelto	HTTP 301
-ERROR	/it/entrada/ci%C3%B2-che-se-ne-va-ci%C3%B2-che-lascia-ci%C3%B2-che-arriva	HTTP 301
-ERROR	/it/entrada/perdita-sedimentaria	HTTP 301
-Correctos: 45 · Diferencias o errores: 16
+OK	/	1370	(ya copiado)
+OK	/site.css	36778	(ya copiado)
+OK	/dictionary-data.js	227451	(ya copiado)
+OK	/posts.js	179288	(ya copiado)
+OK	/questions.js	13614	(ya copiado)
+OK	/site.js	132267	(ya copiado)
+OK	/aviso-legal	3019	(ya copiado)
+OK	/cookies	2377	(ya copiado)
+OK	/accesibilidad	2251	(ya copiado)
+OK	/privacidad	3720	(ya copiado)
+OK	/diccionario.html	18827	(ya copiado)
+OK	/sopa.html	7411	(ya copiado)
+OK	/mesas	8018	(ya copiado)
+OK	/_astro/page.BorpZeAn.js	58	(ya copiado)
+OK	/en/aviso-legal	2909	(ya copiado)
+OK	/it/aviso-legal	3019	(ya copiado)
+OK	/en/cookies	2255	(ya copiado)
+OK	/it/cookies	2339	(ya copiado)
+OK	/en/accesibilidad	2140	(ya copiado)
+OK	/it/accesibilidad	2258	(ya copiado)
+OK	/en/privacidad	3568	(ya copiado)
+OK	/it/privacidad	3687	(ya copiado)
+OK	/lectura.html	873	(ya copiado)
+OK	/assets/demeter-diosa-luminosidad-es.png	386607	(ya copiado)
+OK	/assets/demeter-diosa-luminosidad-en.png	404997	(ya copiado)
+OK	/assets/demeter-diosa-luminosidad-it.png	397724	(ya copiado)
+OK	/metodologia.html	55532	(ya copiado)
+OK	/rueda.html	58210	(ya copiado)
+OK	/cartografia.html	65691	(ya copiado)
+OK	/mediateca.html	17192	(ya copiado)
+OK	/blog	4041	(ya copiado)
+OK	/en/blog	3476	(ya copiado)
+OK	/it/blog	3538	(ya copiado)
+OK	/blog/categories/noticias	2613	(ya copiado)
+OK	/blog/categories/recursos	2033	(ya copiado)
+OK	/blog/categories/metodologia	2691	(ya copiado)
+OK	/blog/categories/investigacion	2054	(ya copiado)
+REDIRECCIÓN	/entrada/cartograf%C3%ADa-del-viraje-biogr%C3%A1fico	→ /lectura.html?idioma=es&g=8e136c75-fde7-43dd-9d8b-ef1bb62d2bde
+REDIRECCIÓN	/entrada/dramaterapia-y-autoficci%C3%B3n	→ /lectura.html?idioma=es&g=747a1e2b-9169-4c7a-89a8-91537f99ee81
+REDIRECCIÓN	/entrada/la-vida-que-no-elegimos	→ /lectura.html?idioma=es&g=8b2384d1-ec37-4e16-a491-bbf2d4d7cc62
+REDIRECCIÓN	/entrada/dem%C3%A9ter-y-pers%C3%A9fone-el-mito	→ /lectura.html?idioma=es&g=85dc397c-e4ba-48f4-8552-56f0d8ec0ee3
+REDIRECCIÓN	/entrada/lo-que-se-va-y-lo-que-llega	→ /lectura.html?idioma=es&g=2bf3e437-af66-437c-a308-9d4416fff46f
+REDIRECCIÓN	/entrada/la-p%C3%A9rdida-sedimentaria	→ /lectura.html?idioma=es&g=a7058f52-df65-4e71-81df-731b2e890949
+OK	/en/blog/categories/news	2014	(ya copiado)
+OK	/en/blog/categories/methodology	2049	(ya copiado)
+OK	/en/blog/categories/research	2035	(ya copiado)
+OK	/en/blog/categories/resources	2034	(ya copiado)
+REDIRECCIÓN	/en/entrada/mapping-biographical-change	→ /lectura.html?idioma=en&g=8e136c75-fde7-43dd-9d8b-ef1bb62d2bde
+REDIRECCIÓN	/en/entrada/drama-therapy-and-autofiction	→ /lectura.html?idioma=en&g=747a1e2b-9169-4c7a-89a8-91537f99ee81
+REDIRECCIÓN	/en/entrada/the-life-we-did-not-choose	→ /lectura.html?idioma=en&g=8b2384d1-ec37-4e16-a491-bbf2d4d7cc62
+REDIRECCIÓN	/en/entrada/what-leaves-what-it-leaves-behind-what-arrives	→ /lectura.html?idioma=en&g=2bf3e437-af66-437c-a308-9d4416fff46f
+REDIRECCIÓN	/en/entrada/sedimentary-loss	→ /lectura.html?idioma=en&g=a7058f52-df65-4e71-81df-731b2e890949
+OK	/it/blog/categories/ricerca	2032	(ya copiado)
+OK	/it/blog/categories/metodologia	2049	(ya copiado)
+OK	/it/blog/categories/notizie	2023	(ya copiado)
+OK	/it/blog/categories/risorse	2028	(ya copiado)
+REDIRECCIÓN	/it/entrada/cartografia-delle-svolte-biografiche	→ /lectura.html?idioma=it&g=8e136c75-fde7-43dd-9d8b-ef1bb62d2bde
+REDIRECCIÓN	/it/entrada/drammaterapia-e-autofiction	→ /lectura.html?idioma=it&g=747a1e2b-9169-4c7a-89a8-91537f99ee81
+REDIRECCIÓN	/it/entrada/la-vita-che-non-abbiamo-scelto	→ /lectura.html?idioma=it&g=8b2384d1-ec37-4e16-a491-bbf2d4d7cc62
+REDIRECCIÓN	/it/entrada/ci%C3%B2-che-se-ne-va-ci%C3%B2-che-lascia-ci%C3%B2-che-arriva	→ /lectura.html?idioma=it&g=2bf3e437-af66-437c-a308-9d4416fff46f
+REDIRECCIÓN	/it/entrada/perdita-sedimentaria	→ /lectura.html?idioma=it&g=a7058f52-df65-4e71-81df-731b2e890949
+Correctos: 61 · Diferencias o errores: 0
