@@ -1,0 +1,1 @@
+import{n as e,t}from"./setup.Dgk_J22u.js";t({clientId:e});
