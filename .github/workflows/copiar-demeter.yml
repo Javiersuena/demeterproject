@@ -44,6 +44,16 @@ jobs:
               [ "$codigo" = "429" ] || break
               sleep $((intento * 60))
             done
+            if [ "$codigo" = "301" ] || [ "$codigo" = "302" ] || [ "$codigo" = "308" ]; then
+              # Las entradas del blog redirigen a lectura.html con el identificador de la entrada.
+              # Se guarda una página que hace la misma redirección.
+              destino=$(curl -sS -o /dev/null --max-time 60 -A "$UA" -w '%{redirect_url}' "$BASE$url" | sed "s#^$BASE##")
+              rm -f "$fichero.tmp"
+              printf '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="%s"><script>location.replace(%s)</script><title>DEMÉTER</title></head><body><a href="%s">Continuar</a></body></html>\n' "$destino" "$destino" "'$destino'" "$destino" > "$fichero"
+              ok=$((ok+1))
+              echo "REDIRECCIÓN	$url	→ $destino" >> .copia/informe.txt
+              continue
+            fi
             if [ "$codigo" != "200" ]; then
               rm -f "$fichero.tmp"
               fallos=$((fallos+1))
